@@ -1,0 +1,37 @@
+services:
+  payment-db:
+    image: postgres:15
+    container_name: postgres-db-paymentdb
+    environment:
+      POSTGRES_DB: paymentdb
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - paymentdb_data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+
+  app:
+    build: .
+    container_name: payment-app
+    ports:
+      - "8031:8031"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://cart-db:5432/paymentdb
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - payment-db
+    networks:
+      - microservices-network
+
+
+networks:
+  microservices-network:
+    external: true
+
+volumes:
+  paymentdb_data:
+

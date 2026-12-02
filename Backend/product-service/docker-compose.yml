@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+#  product-db:
+#    image: postgres:15
+#    container_name: postgres-db-productdb
+#    environment:
+#      POSTGRES_DB: productdb
+#      POSTGRES_USER: ${DB_USERNAME}
+#      POSTGRES_PASSWORD: ${DB_PASSWORD}
+#    ports:
+#      - "5434:5432"
+#    networks:
+#      - microservices-network
+
+  app1:
+    build: .
+    container_name: product-app-1
+    ports:
+      - "8087:8087"
+    environment:
+      SERVER_PORT: 8087
+      SPRING_DATASOURCE_URL: jdbc:postgresql://product-db:5432/productdb
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      EUREKA_INSTANCE_INSTANCE_ID: product-service-1
+#    depends_on:
+#      - product-db
+    networks:
+      - microservices-network
+
+  app2:
+    build: .
+    container_name: product-app-2
+    ports:
+      - "8088:8088"
+    environment:
+      SERVER_PORT: 8088
+      SPRING_DATASOURCE_URL: jdbc:postgresql://product-db:5432/productdb
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      EUREKA_INSTANCE_INSTANCE_ID: product-service-2
+#    depends_on:
+#      - product-db
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    external: true

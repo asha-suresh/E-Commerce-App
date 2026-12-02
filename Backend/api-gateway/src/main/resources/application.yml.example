@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: PRODUCT-SERVICE
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/api/product/**,/actuator/custom
+
+
+            - id: USER-SERVICE
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/api/auth/**,/api/user/**,/api/otp/**
+
+            - id: CART-SERVICE
+              uri: lb://CART-SERVICE
+              predicates:
+                - Path=/api/cart/**,/api/test/**,/api/wishlist/**
+
+            - id: NOTIFICATION-SERVICE
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/api/email/**
+
+            - id: ORDER-SERVICE
+              uri: lb://ORDER-SERVICE
+              predicates:
+                - Path=/api/order/**
+
+            - id: PAYMENT-SERVICE
+              uri: lb://PAYMENT-SERVICE
+              predicates:
+                - Path=/api/payment-service/**,/api/stripe/**,/payment/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://YOUR_EUREKA_USERNAME:YOUR_EUREKA_PASSWORD@discovery-service:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE

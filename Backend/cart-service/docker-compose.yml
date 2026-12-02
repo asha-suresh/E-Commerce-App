@@ -1,0 +1,40 @@
+services:
+#  cart-db:
+#    image: postgres:15
+#    container_name: postgres-db-cartdb
+#    environment:
+#      POSTGRES_DB: cartdb
+#      POSTGRES_USER: ${DB_USERNAME}
+#      POSTGRES_PASSWORD: ${DB_PASSWORD}
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - userdb_data:/var/lib/postgresql/data
+#    networks:
+#      - microservices-network
+
+  app:
+    build: .
+    container_name: cart-app
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+#    depends_on:
+#      - cart-db
+    networks:
+      - microservices-network
+
+
+networks:
+  microservices-network:
+    external: true
+
+#volumes:
+#  userdb_data:
+

@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: discovery-service-app
+    ports:
+      - "8761:8761"
+    restart: always
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    name: microservices-network

@@ -1,0 +1,27 @@
+spring.application.name=CART-SERVICE
+
+server.port=8099
+
+# Disable automatic Docker Compose startup
+spring.docker.compose.enabled=false
+
+# PostgreSQL in Docker
+spring.datasource.url=jdbc:postgresql://localhost:5432/cartdb
+spring.datasource.username=YOUR_DB_USERNAME
+spring.datasource.password=YOUR_DB_PASSWORD
+
+# JPA
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+
+# JWT
+jwt.secret=YOUR_JWT_SECRET
+
+# Eureka in Docker
+eureka.client.service-url.defaultZone=http://${eureka.username}:${eureka.password}@localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+# Kafka - running in Docker, accessed from Windows
+spring.kafka.bootstrap-servers=localhost:29092

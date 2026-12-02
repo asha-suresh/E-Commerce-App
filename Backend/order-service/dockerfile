@@ -1,0 +1,16 @@
+# Step 1: Use an official OpenJDK runtime as a parent image
+FROM eclipse-temurin:21-jdk-alpine
+
+# Step 2: Set working directory
+
+WORKDIR /app
+
+
+# Step 3: Copy the jar into the container
+COPY target/OrderService-0.0.1-SNAPSHOT.jar app.jar
+
+# Step 4: Expose port (same as your Spring Boot port)
+EXPOSE 8015
+
+# Step 5: Run the jar
+ENTRYPOINT ["java", "-jar", "app.jar"]

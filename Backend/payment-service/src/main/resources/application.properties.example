@@ -1,0 +1,11 @@
+spring.application.name=payment-service
+stripe.secretKey=YOUR_STRIPE_SECRET_KEY
+stripe.webhook.secret=YOUR_STRIPE_WEBHOOK_SECRET
+
+server.port=1010
+spring.profiles.active=local
+spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer
+spring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer
+
+spring.kafka.producer.properties.spring.json.add.type.headers=false
+spring.kafka.producer.properties.spring.json.trusted.packages=*

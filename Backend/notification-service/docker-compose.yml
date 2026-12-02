@@ -1,0 +1,37 @@
+services:
+  user-db:
+    image: postgres:15
+    container_name: postgres-db-notifydb
+    environment:
+      POSTGRES_DB: notifydb
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5438:5432"
+    volumes:
+      - notifydb_data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+
+  app:
+    build: .
+    container_name: notify-app
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://notify-db:5432/notifydb
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - notify-db
+    networks:
+      - microservices-network
+
+
+networks:
+  microservices-network:
+    external: true
+
+volumes:
+  userdb_data:
+

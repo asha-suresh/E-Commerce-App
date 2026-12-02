@@ -1,0 +1,363 @@
+# =====================================================================
+# ROOT .gitignore - E-Commerce App
+# Contains every nested .gitignore, mapped to its folder, plus the
+# project-wide rules. Git reads this file for the whole repository.
+# =====================================================================
+
+# ---------------- Project-wide ----------------
+# Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE / OS files (every folder)
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------- Backend (common) ----------------
+# Real config files with passwords - only the *.example copies are pushed
+Backend/**/src/main/resources/application*.properties
+Backend/**/src/main/resources/application*.yml
+Backend/**/src/main/resources/application*.yaml
+!Backend/**/src/main/resources/*.example
+
+# Runtime uploads and the old copy of services
+Backend/product-service/uploads/
+Backend/kafka/
+
+
+# ---------------- Backend/api-gateway (from api-gateway/.gitignore) ----------------
+Backend/api-gateway/**/HELP.md
+Backend/api-gateway/**/target/
+Backend/api-gateway/.mvn/wrapper/maven-wrapper.jar
+!Backend/api-gateway/**/src/main/**/target/
+!Backend/api-gateway/**/src/test/**/target/
+
+### STS ###
+Backend/api-gateway/**/.apt_generated
+Backend/api-gateway/**/.classpath
+Backend/api-gateway/**/.factorypath
+Backend/api-gateway/**/.project
+Backend/api-gateway/**/.settings
+Backend/api-gateway/**/.springBeans
+Backend/api-gateway/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/api-gateway/**/.idea
+Backend/api-gateway/**/*.iws
+Backend/api-gateway/**/*.iml
+Backend/api-gateway/**/*.ipr
+
+### NetBeans ###
+Backend/api-gateway/nbproject/private/
+Backend/api-gateway/nbbuild/
+Backend/api-gateway/dist/
+Backend/api-gateway/nbdist/
+Backend/api-gateway/.nb-gradle/
+Backend/api-gateway/**/build/
+!Backend/api-gateway/**/src/main/**/build/
+!Backend/api-gateway/**/src/test/**/build/
+
+### VS Code ###
+Backend/api-gateway/**/.vscode/
+
+# ---------------- Backend/cart-service (from cart-service/.gitignore) ----------------
+Backend/cart-service/**/HELP.md
+Backend/cart-service/**/target/
+Backend/cart-service/.mvn/wrapper/maven-wrapper.jar
+!Backend/cart-service/**/src/main/**/target/
+!Backend/cart-service/**/src/test/**/target/
+
+### STS ###
+Backend/cart-service/**/.apt_generated
+Backend/cart-service/**/.classpath
+Backend/cart-service/**/.factorypath
+Backend/cart-service/**/.project
+Backend/cart-service/**/.settings
+Backend/cart-service/**/.springBeans
+Backend/cart-service/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/cart-service/**/.idea
+Backend/cart-service/**/*.iws
+Backend/cart-service/**/*.iml
+Backend/cart-service/**/*.ipr
+
+### NetBeans ###
+Backend/cart-service/nbproject/private/
+Backend/cart-service/nbbuild/
+Backend/cart-service/dist/
+Backend/cart-service/nbdist/
+Backend/cart-service/.nb-gradle/
+Backend/cart-service/**/build/
+!Backend/cart-service/**/src/main/**/build/
+!Backend/cart-service/**/src/test/**/build/
+
+### VS Code ###
+Backend/cart-service/**/.vscode/
+
+# ---------------- Backend/commons (from commons/.gitignore) ----------------
+Backend/commons/**/HELP.md
+Backend/commons/**/target/
+Backend/commons/.mvn/wrapper/maven-wrapper.jar
+!Backend/commons/**/src/main/**/target/
+!Backend/commons/**/src/test/**/target/
+
+### STS ###
+Backend/commons/**/.apt_generated
+Backend/commons/**/.classpath
+Backend/commons/**/.factorypath
+Backend/commons/**/.project
+Backend/commons/**/.settings
+Backend/commons/**/.springBeans
+Backend/commons/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/commons/**/.idea
+Backend/commons/**/*.iws
+Backend/commons/**/*.iml
+Backend/commons/**/*.ipr
+
+### NetBeans ###
+Backend/commons/nbproject/private/
+Backend/commons/nbbuild/
+Backend/commons/dist/
+Backend/commons/nbdist/
+Backend/commons/.nb-gradle/
+Backend/commons/**/build/
+!Backend/commons/**/src/main/**/build/
+!Backend/commons/**/src/test/**/build/
+
+### VS Code ###
+Backend/commons/**/.vscode/
+
+# ---------------- Backend/discovery-service (from discovery-service/.gitignore) ----------------
+Backend/discovery-service/**/HELP.md
+Backend/discovery-service/**/target/
+Backend/discovery-service/.mvn/wrapper/maven-wrapper.jar
+!Backend/discovery-service/**/src/main/**/target/
+!Backend/discovery-service/**/src/test/**/target/
+
+### STS ###
+Backend/discovery-service/**/.apt_generated
+Backend/discovery-service/**/.classpath
+Backend/discovery-service/**/.factorypath
+Backend/discovery-service/**/.project
+Backend/discovery-service/**/.settings
+Backend/discovery-service/**/.springBeans
+Backend/discovery-service/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/discovery-service/**/.idea
+Backend/discovery-service/**/*.iws
+Backend/discovery-service/**/*.iml
+Backend/discovery-service/**/*.ipr
+
+### NetBeans ###
+Backend/discovery-service/nbproject/private/
+Backend/discovery-service/nbbuild/
+Backend/discovery-service/dist/
+Backend/discovery-service/nbdist/
+Backend/discovery-service/.nb-gradle/
+Backend/discovery-service/**/build/
+!Backend/discovery-service/**/src/main/**/build/
+!Backend/discovery-service/**/src/test/**/build/
+
+### VS Code ###
+Backend/discovery-service/**/.vscode/
+
+# ---------------- Backend/notification-service (from notification-service/.gitignore) ----------------
+Backend/notification-service/**/HELP.md
+Backend/notification-service/**/target/
+Backend/notification-service/.mvn/wrapper/maven-wrapper.jar
+!Backend/notification-service/**/src/main/**/target/
+!Backend/notification-service/**/src/test/**/target/
+
+### STS ###
+Backend/notification-service/**/.apt_generated
+Backend/notification-service/**/.classpath
+Backend/notification-service/**/.factorypath
+Backend/notification-service/**/.project
+Backend/notification-service/**/.settings
+Backend/notification-service/**/.springBeans
+Backend/notification-service/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/notification-service/**/.idea
+Backend/notification-service/**/*.iws
+Backend/notification-service/**/*.iml
+Backend/notification-service/**/*.ipr
+
+### NetBeans ###
+Backend/notification-service/nbproject/private/
+Backend/notification-service/nbbuild/
+Backend/notification-service/dist/
+Backend/notification-service/nbdist/
+Backend/notification-service/.nb-gradle/
+Backend/notification-service/**/build/
+!Backend/notification-service/**/src/main/**/build/
+!Backend/notification-service/**/src/test/**/build/
+
+### VS Code ###
+Backend/notification-service/**/.vscode/
+
+# ---------------- Backend/order-service (from order-service/.gitignore) ----------------
+Backend/order-service/**/HELP.md
+Backend/order-service/**/target/
+Backend/order-service/.mvn/wrapper/maven-wrapper.jar
+!Backend/order-service/**/src/main/**/target/
+!Backend/order-service/**/src/test/**/target/
+
+### STS ###
+Backend/order-service/**/.apt_generated
+Backend/order-service/**/.classpath
+Backend/order-service/**/.factorypath
+Backend/order-service/**/.project
+Backend/order-service/**/.settings
+Backend/order-service/**/.springBeans
+Backend/order-service/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/order-service/**/.idea
+Backend/order-service/**/*.iws
+Backend/order-service/**/*.iml
+Backend/order-service/**/*.ipr
+
+### NetBeans ###
+Backend/order-service/nbproject/private/
+Backend/order-service/nbbuild/
+Backend/order-service/dist/
+Backend/order-service/nbdist/
+Backend/order-service/.nb-gradle/
+Backend/order-service/**/build/
+!Backend/order-service/**/src/main/**/build/
+!Backend/order-service/**/src/test/**/build/
+
+### VS Code ###
+Backend/order-service/**/.vscode/
+
+# ---------------- Backend/payment-service (from payment-service/.gitignore) ----------------
+Backend/payment-service/**/HELP.md
+Backend/payment-service/**/target/
+Backend/payment-service/.mvn/wrapper/maven-wrapper.jar
+!Backend/payment-service/**/src/main/**/target/
+!Backend/payment-service/**/src/test/**/target/
+
+### STS ###
+Backend/payment-service/**/.apt_generated
+Backend/payment-service/**/.classpath
+Backend/payment-service/**/.factorypath
+Backend/payment-service/**/.project
+Backend/payment-service/**/.settings
+Backend/payment-service/**/.springBeans
+Backend/payment-service/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/payment-service/**/.idea
+Backend/payment-service/**/*.iws
+Backend/payment-service/**/*.iml
+Backend/payment-service/**/*.ipr
+
+### NetBeans ###
+Backend/payment-service/nbproject/private/
+Backend/payment-service/nbbuild/
+Backend/payment-service/dist/
+Backend/payment-service/nbdist/
+Backend/payment-service/.nb-gradle/
+Backend/payment-service/**/build/
+!Backend/payment-service/**/src/main/**/build/
+!Backend/payment-service/**/src/test/**/build/
+
+### VS Code ###
+Backend/payment-service/**/.vscode/
+
+# ---------------- Backend/product-service (from product-service/.gitignore) ----------------
+Backend/product-service/**/HELP.md
+Backend/product-service/**/target/
+Backend/product-service/.mvn/wrapper/maven-wrapper.jar
+!Backend/product-service/**/src/main/**/target/
+!Backend/product-service/**/src/test/**/target/
+
+### STS ###
+Backend/product-service/**/.apt_generated
+Backend/product-service/**/.classpath
+Backend/product-service/**/.factorypath
+Backend/product-service/**/.project
+Backend/product-service/**/.settings
+Backend/product-service/**/.springBeans
+Backend/product-service/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/product-service/**/.idea
+Backend/product-service/**/*.iws
+Backend/product-service/**/*.iml
+Backend/product-service/**/*.ipr
+
+### NetBeans ###
+Backend/product-service/nbproject/private/
+Backend/product-service/nbbuild/
+Backend/product-service/dist/
+Backend/product-service/nbdist/
+Backend/product-service/.nb-gradle/
+Backend/product-service/**/build/
+!Backend/product-service/**/src/main/**/build/
+!Backend/product-service/**/src/test/**/build/
+
+### VS Code ###
+Backend/product-service/**/.vscode/
+
+# ---------------- Backend/user-service (from user-service/.gitignore) ----------------
+Backend/user-service/**/HELP.md
+Backend/user-service/**/target/
+Backend/user-service/.mvn/wrapper/maven-wrapper.jar
+!Backend/user-service/**/src/main/**/target/
+!Backend/user-service/**/src/test/**/target/
+
+### STS ###
+Backend/user-service/**/.apt_generated
+Backend/user-service/**/.classpath
+Backend/user-service/**/.factorypath
+Backend/user-service/**/.project
+Backend/user-service/**/.settings
+Backend/user-service/**/.springBeans
+Backend/user-service/**/.sts4-cache
+
+### IntelliJ IDEA ###
+Backend/user-service/**/.idea
+Backend/user-service/**/*.iws
+Backend/user-service/**/*.iml
+Backend/user-service/**/*.ipr
+
+### NetBeans ###
+Backend/user-service/nbproject/private/
+Backend/user-service/nbbuild/
+Backend/user-service/dist/
+Backend/user-service/nbdist/
+Backend/user-service/.nb-gradle/
+Backend/user-service/**/build/
+!Backend/user-service/**/src/main/**/build/
+!Backend/user-service/**/src/test/**/build/
+
+### VS Code ###
+Backend/user-service/**/.vscode/
+
+# ---------------- frontend (from frontend/.gitignore) ----------------
+frontend/**/node_modules
+frontend/**/dist
+frontend/**/.env
+frontend/**/.env.local
+frontend/vite.config.js.timestamp-*.mjs
+
+# ---------------- admin-dashboard (from admin-dashboard/.gitignore) ----------------
+admin-dashboard/**/node_modules
+admin-dashboard/**/dist
+admin-dashboard/**/.env
+admin-dashboard/**/.env.local
+admin-dashboard/vite.config.js.timestamp-*.mjs

@@ -1,0 +1,12 @@
+spring.datasource.url=jdbc:postgresql://postgres:5432/userdb
+spring.datasource.username=YOUR_DB_USERNAME
+spring.datasource.password=YOUR_DB_PASSWORD
+spring.kafka.bootstrap-servers=kafka:9092
+
+
+eureka.client.service-url.defaultZone=http://${eureka.username}:${eureka.password}@discovery-service:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+eureka.username=YOUR_EUREKA_USERNAME
+eureka.password=YOUR_EUREKA_PASSWORD
