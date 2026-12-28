@@ -11,8 +11,8 @@ services:
     container_name: postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${DB_USERNAME}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: postgresadmin
+      POSTGRES_PASSWORD: asha@123
       POSTGRES_DB: postgres
     ports:
       - "5432:5432"
